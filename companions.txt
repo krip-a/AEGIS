@@ -1,0 +1,4 @@
+dxl@mavs.uta.edu,12345,1020304051,Dikshya,Laudari,f,true,false,false,0
+mxs@mavs.uta.edu,12345,1020304051,Madhu,Shrestha,f,true,true,true,0
+
+
