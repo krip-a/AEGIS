@@ -222,6 +222,7 @@ public class Student extends User{
       public void EmergencyIntervention() {
         System.out.println("\nAdmins have been notified.");
         System.out.println("Please call UTA PD at (817) 272-3003 to report emergency.\n");
+        viewDashboard();
        }
   
 }

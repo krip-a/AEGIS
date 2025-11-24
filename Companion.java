@@ -108,6 +108,7 @@ public class Companion extends User{
          System.out.println("Availability: " + (isAvailable ? "AVAILABLE" : "NOT AVAILABLE"));
          System.out.println("Walks Completed: " + walksCompleted);
          System.out.println("\n\n");
+         viewDashboard();
       }
 
       /** To toggle the availability on/off as desired by the companion*/
@@ -141,15 +142,6 @@ public class Companion extends User{
          System.out.println("Admin has been notified for assitance. Please follow protocol.");
          System.out.println("*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*");
          System.out.println("\n\n");
-      }
-
-      /*
-      public void requestAdminReview() {
-         Admin.ReviewNewApplications(this);
-      }
-     
-      public Companion currentCompanion;
-      public void selectForReview() { currentCompanion = this;}
-      */
-    
+         viewDashboard();
+      }    
 }

@@ -76,11 +76,11 @@ public class CentralDatabase {
 
     /** 7. Matching Algorithm for matching users to companions */
     public void matchCompanion (SafetyRequest request) {
-        Map <String, Companion> allCompanions = getAllCompanions();
+        //Map <String, Companion> allCompanions = getAllCompanions();
         List <Companion> potentialMatches = new ArrayList<>();
 
         System.out.println("Do you want to request same-gender companion? Y/N");
-        String preference = input.nextLine().toUpperCase();
+        //String preference = input.nextLine().toUpperCase();
 
         try(BufferedReader reader = new BufferedReader(new FileReader("companions.txt")); ) 
         {
@@ -99,7 +99,7 @@ public class CentralDatabase {
                 Boolean isApproved = Boolean.parseBoolean(tokens[6]);
                 Boolean isTrained = Boolean.parseBoolean(tokens[7]);;
                 Boolean isAvailable = Boolean.parseBoolean(tokens[8]);;
-                int walksCompleted = Integer.parseInt(tokens[9]);
+                //int walksCompleted = Integer.parseInt(tokens[9]);
 
                 if((isApproved==true) && (isTrained==true) && (isAvailable==true)) {
                     Companion companion = new Companion(email, password, MAVID, firstname, lastname, gender);

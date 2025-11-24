@@ -1,14 +1,11 @@
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
-import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.List;
@@ -61,7 +58,7 @@ public class Admin extends User {
       @Override
       public void chooseAction(){
         System.out.println("Enter your choice (1-4) ");
-        String actionChoiceStr = input.nextLine().trim();
+        String actionChoiceStr = input.nextLine();
         int actionChoice = Integer.parseInt(actionChoiceStr);
 
         switch(actionChoice){
@@ -78,12 +75,10 @@ public class Admin extends User {
       public void EmergencyIntervention() { }
 
       /** To review the companion approval applications */
-      public static void ReviewNewApplications() throws IOException {
-        Scanner input = new Scanner(System.in);
+      public void ReviewNewApplications() throws IOException {
         System.out.println("Enter the email of the Companion that you would like to review.");
         String enteredEmail = input.nextLine().trim();
         boolean training = false, approval = false;
-        boolean recordFound = false;
 
         List<String> newList = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(new FileReader("companions.txt"));)
@@ -132,7 +127,6 @@ public class Admin extends User {
                 newList.set(i, updatedLine);
              }
           }
-          //THE BOCLK BEGAN HERE
           reader.close();
         } catch (IOException e) {
             System.out.println("Error opening the companion file");
@@ -147,23 +141,7 @@ public class Admin extends User {
         } catch (IOException e) {
           System.out.println("Error opening the companions.txt to write");
         }
-      
-      /*  //deleting the existing companions.txt
-     try{
-        Files.deleteIfExists(Paths.get("C:\\Users\\nkrip\\Desktop\\All programs\\Java Programs\\Aegisv2Self\\companions.txt"));
-      } catch(IOException e) {
-      } finally {}
-      //renaming the temporary.txt file back to companions.txt
-      Path tempFile = Path.of("temp_companions.txt");
-      Path targetFile = Path.of("companions.txt");
-      try {
-        Files.move(tempFile, targetFile, StandardCopyOption.REPLACE_EXISTING);
-      } catch(IOException e) {
-        e.printStackTrace();
-      }  
-      */
-
-      input.close();
+      viewDashboard();
      }
       
 
@@ -192,17 +170,16 @@ public class Admin extends User {
         hazardReport reportToResolve = reports.get(reportID);
         if(reportToResolve != null) {
           if(!reportToResolve.getStatus().equals("RESOLVED")) {
-            reportToResolve.setStatus("RESOLVED");            
+            reportToResolve.setStatus("RESOLVED"); viewDashboard();           
           } else {
-            System.out.println("Report " + reportID + " resolved by " + getFirstname() + " " + getLastname() + ".");
+            System.out.println("Report " + reportID + " resolved by " + getFirstname() + " " + getLastname() + "."); viewDashboard();
           }
         } else {
-          System.err.println("Error: Report ID not found.");
+          System.err.println("Error: Report ID not found."); viewDashboard();
         }
       }
      
       public void ViewUserStatistics() {
-        Scanner input = new Scanner (System.in);
         System.out.println("Which user file would you like to view? ");
         String role = input.nextLine().trim().toLowerCase();
         String filename = role + ".txt";
@@ -215,11 +192,11 @@ public class Admin extends User {
         }
         br.close();
         } catch (IOException e) {
-
+          System.out.println("Error opening file.");
         }
-        input.close();
+        viewDashboard();
       }
-}
+  }
 
 
 

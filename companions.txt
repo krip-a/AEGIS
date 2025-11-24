@@ -1,4 +1,7 @@
-dxl@mavs.uta.edu,12345,1020304051,Dikshya,Laudari,f,true,false,false,0
+Welcome to Aegis Companion File!
+
+dxl@mavs.uta.edu,12345,1020304051,Dikshya,Laudari,f,true,true,true,0
 mxs@mavs.uta.edu,12345,1020304051,Madhu,Shrestha,f,true,true,true,0
+kxn@mavs.uta.edu,12345,8347529065,Kripa,Neupane,f,true,true,true,0
 
 

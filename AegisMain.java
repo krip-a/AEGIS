@@ -1,10 +1,4 @@
-/**
- * The beginning of the Aegis System.
- * Aegis is a college community safety app 
- * designed to keep students safe on campus 
- * by requesting companions to escort you through campus, 
- * reporting hazards, and accessing emergency resources. 
- */
+/* The beginning of the Aegis System. */
 
 import java.io.BufferedWriter;
 import java.io.FileWriter;
